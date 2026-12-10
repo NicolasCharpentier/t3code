@@ -4361,6 +4361,10 @@ export default function ChatView(props: ChatViewProps) {
                                 defaultRuntimeMode={defaultRuntimeMode}
                                 lockedProvider={modelPickerLockedProvider}
                                 providerStatuses={providerStatuses as ServerProvider[]}
+                                contextWindow={activeContextWindow}
+                                usageLimitSources={
+                                  serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES
+                                }
                                 providerCatalogKnown={serverConfig !== null}
                                 activeProjectDefaultModelSelection={
                                   activeProjectDefaultModelSelection
