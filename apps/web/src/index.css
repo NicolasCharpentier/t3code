@@ -190,6 +190,16 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 }
 
 @theme inline {
+  /* Composer usage meters (fork): pastel fills with a readable ink of the same hue. */
+  --color-meter-yellow: #fdefb2;
+  --color-meter-yellow-ink: #6f5300;
+  --color-meter-orange: #ffd9b8;
+  --color-meter-orange-ink: #8a3f0c;
+  --color-meter-red: #ffcdd0;
+  --color-meter-red-ink: #96222e;
+  --color-meter-session: #f5a56b;
+  --color-meter-weekly: #a996ec;
+
   /* Two steps below Tailwind's text-xs (12px) for dense UI: metadata rows,
      badges, counters, keyboard hints and diagnostics tables. 2xs is 11px,
      3xs is 10px. Provider icon overlays use 4xs (8px) and 5xs (7px) to fit

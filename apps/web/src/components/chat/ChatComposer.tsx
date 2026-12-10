@@ -49,6 +49,7 @@ import type {
   ScopedThreadRef,
   ServerProvider,
   ThreadId,
+  UsageLimitSourceSnapshots,
 } from "@t3tools/contracts";
 import {
   EnvironmentRequestInvalidError,
@@ -262,6 +263,8 @@ import {
 } from "./ComposerAttachmentStrip";
 import { CollapsedComposerStopAction, ComposerPrimaryActions } from "./ComposerPrimaryActions";
 import { ComposerFooterPrimaryActions } from "./ComposerFooterControls";
+import { ComposerUsageMeters } from "./ComposerUsageMeters";
+import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";
 import { resolveComposerMenuActiveItemId } from "./composerMenuHighlight";
 import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
@@ -493,6 +496,8 @@ export interface ChatComposerProps {
   keepFullHistory: boolean;
   onToggleKeepFullHistory: () => void;
   onUsageLimitsCommand?: (() => void) | undefined;
+  contextWindow: ContextWindowSnapshot | null;
+  usageLimitSources: UsageLimitSourceSnapshots;
   sideChatAvailable?: boolean;
   sideChatDisabledReason?: string | null;
   /** Arms a fresh session for the next message; absent where `/clear` is unavailable. */
@@ -4918,6 +4923,16 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   >
                     {composerControls}
                   </div>
+                  {dictationTakesFooter ? null : (
+                    <ComposerUsageMeters
+                      contextWindow={props.contextWindow}
+                      providerInstanceId={selectedInstanceId}
+                      model={selectedModel}
+                      providers={providerStatuses}
+                      sources={props.usageLimitSources}
+                      compact={isComposerPrimaryActionsCompact}
+                    />
+                  )}
                   <ComposerFooterPrimaryActions
                     // Stop state belongs to one thread; the composer stays mounted across threads.
                     key={`${environmentId}:${activeThreadId ?? "new"}`}
