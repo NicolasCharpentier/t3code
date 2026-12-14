@@ -4923,16 +4923,14 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   >
                     {composerControls}
                   </div>
-                  {dictationTakesFooter ? null : (
-                    <ComposerUsageMeters
-                      contextWindow={props.contextWindow}
-                      providerInstanceId={selectedInstanceId}
-                      model={selectedModel}
-                      providers={providerStatuses}
-                      sources={props.usageLimitSources}
-                      compact={isComposerPrimaryActionsCompact}
-                    />
-                  )}
+                  <ComposerUsageMeters
+                    contextWindow={props.contextWindow}
+                    providerInstanceId={selectedInstanceId}
+                    model={selectedModel}
+                    providers={providerStatuses}
+                    sources={props.usageLimitSources}
+                    compact={isComposerPrimaryActionsCompact}
+                  />
                   <ComposerFooterPrimaryActions
                     // Stop state belongs to one thread; the composer stays mounted across threads.
                     key={`${environmentId}:${activeThreadId ?? "new"}`}
