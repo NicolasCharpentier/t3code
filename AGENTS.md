@@ -1,5 +1,7 @@
 # T3 Code
 
+> **Fork workflow (`origin/fork`):** This checkout is the user's custom front-end fork (`origin` = `NicolasCharpentier/t3code`, branch `fork`). It is not automatically loaded by `/Applications/T3 Code (Beta).app`. After verifying any change in this fork, commit and push it directly to `origin/fork` without waiting to be asked (never push to `upstream` or `main`).
+
 T3 Code is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web, desktop, and mobile clients.
 
 You can think of T3 Code as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.
